@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
-import { Cake, Cherry, Facebook, Flower, Heart, Instagram, Sparkle, Strawberry, Whisk } from '../components/Art'
+import { Cherry, Facebook, Flower, Heart, Instagram, Sparkle, Strawberry, Whisk } from '../components/Art'
 import { Reveal, useSeo } from '../components/ui'
-import { photo, site } from '../data/site'
+import { baker, photo, site, story } from '../data/site'
 
 const recipe = [
   ['A heaped cup of love', 'Baking with love comes first. You can always taste when it is missing.'],
@@ -20,7 +20,7 @@ const scenes = [
 ]
 
 export default function About() {
-  useSeo("Our Story & How to Visit | Petite Abby's Grand Bakery", "Meet Petite Abby's Grand Bakery: the story, the philosophy, the baker and a peek behind the scenes, plus how to visit and get in touch.")
+  useSeo("Our Story & How to Visit | Petite Abby's Grand Bakery", "Meet Abby and Petite Abby's Grand Bakery in Okotoks, Alberta: our story, our philosophy, a peek behind the scenes, and how to visit.")
   return (
     <>
       <section className="relative overflow-hidden bg-peach">
@@ -47,11 +47,8 @@ export default function About() {
           <Reveal>
             <h2 className="text-4xl sm:text-5xl">Our Story</h2>
             <div className="mt-6 max-w-[58ch] space-y-4 text-lg">
-              <p>Some stories begin with “once upon a time”. Ours begins with a wooden spoon, a slightly too full mixing bowl and the smell of vanilla drifting under the kitchen door.</p>
-              <p>Petite Abby’s Grand Bakery is a small place with a grand idea: that something baked by hand can turn an ordinary afternoon into one you remember. So we whisk, we pipe, we fuss over the sprinkles, and we save the wobbly ones for ourselves.</p>
-              <p>Pull up a chair. There is always room for one more, and usually for one more slice.</p>
+              {story.map((p) => <p key={p}>{p}</p>)}
             </div>
-            <p className="mt-6 w-fit rounded-2xl border-2 border-dashed border-strawberry px-4 py-2 text-[0.95rem]">Placeholder story. [Replace with how the bakery really began.]</p>
           </Reveal>
         </div>
       </section>
@@ -77,17 +74,15 @@ export default function About() {
       <section className="piped py-24" style={{ '--edge': 'var(--color-vanilla)' }}>
         <div className="wrap grid items-center gap-12 md:grid-cols-[1fr_1.3fr]">
           <Reveal className="relative mx-auto w-full max-w-sm">
-            <div role="img" aria-label="Placeholder for the baker's portrait" className="grid aspect-[4/5] place-content-center justify-items-center gap-4 arch [--foot:2.5rem] [--rise:40%] border-8 border-icing bg-lavender text-center shadow-soft">
-              <Cake className="size-28" /><span className="font-hand text-3xl leading-none">[Baker’s portrait]</span>
-            </div>
+            <img src={photo('abby')} width="404" height="505" loading="lazy" alt={`${baker.name}, smiling in a white and pink baker's jacket`} className="arch w-full border-8 border-icing object-cover shadow-soft [--foot:2.5rem] [--rise:40%]" />
             <Flower className="absolute -left-4 bottom-8 size-20 -rotate-12" fill="#F5A6B8" /><Flower className="absolute left-10 -bottom-5 size-14" />
           </Reveal>
           <Reveal>
             <h2 className="text-4xl sm:text-5xl">Meet the Baker</h2>
-            <p className="mt-5 font-display text-2xl font-semibold">[Baker’s name]</p>
-            <p className="mt-3 max-w-[52ch] text-lg">[A short, personal introduction: how they started baking, what they love making most, and what they do when the oven is off.]</p>
-            <blockquote className="relative mt-8 max-w-[24ch] -rotate-1 font-hand text-[2.4rem] leading-[1.05] text-berry">“If there’s flour on my nose, it’s going to be a good day.”</blockquote>
-            <p className="mt-3 text-[0.95rem]">Sample quote, to be replaced with the baker’s own words.</p>
+            <p className="mt-5 font-display text-3xl font-semibold">{baker.name}</p>
+            <p className="font-hand text-2xl text-berry">{baker.role}</p>
+            <div className="mt-4 max-w-[52ch] space-y-3 text-lg">{baker.intro.map((p) => <p key={p}>{p}</p>)}</div>
+            <blockquote className="relative mt-8 max-w-[24ch] -rotate-1 font-hand text-[2.4rem] leading-[1.05] text-berry">“{baker.quote}”</blockquote>
           </Reveal>
         </div>
       </section>
@@ -114,8 +109,8 @@ export default function About() {
               <div className="mt-8 grid gap-8 sm:grid-cols-2">
                 <div className="space-y-5">
                   <p className="flex gap-3"><MapPin className="mt-1 size-5 shrink-0 text-berry" aria-label="Address" /><span>{site.address.map((l) => <span key={l} className="block">{l}</span>)}</span></p>
-                  <p className="flex gap-3"><Phone className="mt-1 size-5 shrink-0 text-berry" aria-label="Phone" />{site.phone}</p>
-                  <p className="flex gap-3"><Mail className="mt-1 size-5 shrink-0 text-berry" aria-label="Email" />{site.email}</p>
+                  <p className="flex gap-3"><Phone className="mt-1 size-5 shrink-0 text-berry" aria-label="Phone" /><a className="underline-offset-4 hover:underline" href={`tel:${site.phone.replace(/\D/g, '')}`}>{site.phone}</a></p>
+                  <p className="flex gap-3"><Mail className="mt-1 size-5 shrink-0 text-berry" aria-label="Email" /><a className="underline-offset-4 hover:underline" href={`mailto:${site.email}`}>{site.email}</a></p>
                   <div className="flex flex-wrap gap-x-5">
                     <a href={site.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 py-2 font-bold underline underline-offset-4"><Instagram /> Instagram</a>
                     <a href={site.facebook} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 py-2 font-bold underline underline-offset-4"><Facebook /> Facebook</a>

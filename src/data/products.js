@@ -1,4 +1,4 @@
-// Sample menu: names, descriptions and prices are placeholders until the bakery confirms them.
+// SAMPLE menu: names, descriptions and prices (Canadian dollars) are stand-ins until the bakery confirms them.
 // Photos live in public/images as <slug>.webp and <slug>-sm.webp.
 export const categories = ['All Treats', 'Cakes', 'Cupcakes', 'Cookies', 'Brownies & Bars', 'Pastries', 'Special Treats']
 

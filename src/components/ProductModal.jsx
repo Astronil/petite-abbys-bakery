@@ -47,7 +47,7 @@ function Details({ product, onClose }) {
           <p className="font-display text-3xl font-semibold tabular-nums" aria-live="polite">{money(option.price * qty)}</p>
         </div>
         <AddButton product={product} option={option} qty={qty} className="mt-6 w-full text-lg" />
-        <p className="mt-4 text-sm text-cocoa">Sample price. Have an allergy? Please ask the bakery about ingredients before ordering.</p>
+        <p className="mt-4 text-sm text-cocoa">Have an allergy? Please ask the bakery about ingredients before ordering.</p>
       </div>
     </div>
   )

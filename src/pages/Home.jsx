@@ -24,7 +24,7 @@ const moments = [
 ]
 
 export default function Home() {
-  useSeo("Petite Abby's Grand Bakery | Cakes, Cupcakes & Pastries", "Petite Abby's Grand Bakery is a boutique bakery for buttercream cakes, strawberry cupcakes, macarons, cookies and pastries, baked with love.")
+  useSeo("Petite Abby's Grand Bakery | Cakes & Cupcakes in Okotoks", "Petite Abby's Grand Bakery is a boutique bakery in Okotoks, Alberta, for buttercream cakes, strawberry cupcakes, macarons, cookies and pastries.")
   return (
     <>
       <section className="relative overflow-hidden">

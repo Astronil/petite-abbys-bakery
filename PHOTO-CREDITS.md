@@ -2,7 +2,7 @@
 
 Placeholder photos from Unsplash (free license: https://unsplash.com/license). They are not the bakery's own products; replace them with real photos before launch.
 
-The three page heroes (hero-home, hero-shop, hero-about) were supplied by the site owner and are not from Unsplash.
+The three page heroes and Abby's portrait (hero-home, hero-shop, hero-about, abby) were supplied by the site owner and are not from Unsplash.
 
 - strawberry-dream-cupcake: https://unsplash.com/photos/selective-focus-photography-of-cupcakes-with-icings-0hnqS3Stj0w
 - cherry-sprinkle-cupcake: https://unsplash.com/photos/cupcake-with-white-icing-on-top-Syv73NRZk7E

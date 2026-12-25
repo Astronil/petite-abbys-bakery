@@ -9,9 +9,9 @@ Double-click `start-website.bat` to see the site, or run:
 
 ## Replace before launch
 
-- `src/data/site.js`: address, phone, email, hours, Instagram and Facebook links, customer reviews
-- `src/data/products.js`: menu, descriptions, sizes and prices (currently sample USD prices)
-- `src/pages/About.jsx`: the story, the baker's name, introduction, quote and portrait
+- `src/data/site.js`: address, phone, email, social links, story, Abby's introduction and quote, and customer reviews. Search for `SAMPLE`.
+- `src/data/products.js`: menu, descriptions, sizes and prices (sample prices in Canadian dollars)
+- `src/pages/Home.jsx`: remove the "Sample note" label once the reviews are real
 - `public/images`: the photos, listed in PHOTO-CREDITS.md
 - `index.html`: remove the `noindex` line so search engines can list the site
 

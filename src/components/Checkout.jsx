@@ -22,7 +22,7 @@ function check(f) {
   return e
 }
 
-const prettyDate = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+const prettyDate = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' })
 
 const Field = ({ id, label, error, hint, children }) => (
   <div>

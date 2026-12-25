@@ -54,7 +54,7 @@ function Storefront() {
           </div>
           <div className="mb-6 mt-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h2 className="text-3xl">{active}</h2>
-            <p className="text-cocoa"><span role="status">{shown.length} treats.</span> Sample menu and prices.</p>
+            <p className="text-cocoa"><span role="status">{shown.length} treats</span>, priced in Canadian dollars</p>
           </div>
           <div key={active} className="grid grid-cols-1 gap-5 min-[30rem]:grid-cols-2 lg:grid-cols-4">
             {shown.map((p, i) => (
