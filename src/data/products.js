@@ -1,0 +1,73 @@
+// Sample menu: names, descriptions and prices are placeholders until the bakery confirms them.
+// Photos live in public/images as <slug>.webp and <slug>-sm.webp.
+export const categories = ['All Treats', 'Cakes', 'Cupcakes', 'Cookies', 'Brownies & Bars', 'Pastries', 'Special Treats']
+
+const one = (price, label = 'Each') => [{ label, price }]
+const box = (single, six, twelve) => [
+  { label: 'Single', price: single },
+  { label: 'Box of 6', price: six },
+  { label: 'Box of 12', price: twelve },
+]
+
+export const products = [
+  { slug: 'strawberry-dream-cupcake', name: 'Strawberry Dream Cupcake', category: 'Cupcakes', badge: 'Best Seller', tint: 'bg-baby', options: box(4.5, 25, 48),
+    short: 'Vanilla sponge, pink strawberry buttercream and a berry on top.',
+    long: 'A soft vanilla sponge under a tall swirl of strawberry buttercream, finished with a fresh berry and a drizzle of white chocolate.', alt: 'Cupcakes with pink frosting, each topped with a strawberry' },
+  { slug: 'vanilla-cloud-cake', name: 'Vanilla Cloud Cake', category: 'Cakes', badge: 'Customer Favourite', tint: 'bg-butter',
+    options: [{ label: '6 inch, serves 8', price: 42 }, { label: '8 inch, serves 14', price: 58 }, { label: '10 inch, serves 24', price: 76 }],
+    short: 'Feather-light layers in piped vanilla buttercream with cherries.',
+    long: 'Three airy vanilla layers wrapped in smooth buttercream, with old-fashioned piped borders and glossy cherries for a hat.', alt: 'White buttercream cake with piped borders and cherries on top' },
+  { slug: 'chocolate-overload-brownie', name: 'Chocolate Overload Brownie', category: 'Brownies & Bars', badge: 'Best Seller', tint: 'bg-peach', options: box(4, 22, 42),
+    short: 'Crackly on top, gooey in the middle, chocolate all the way down.',
+    long: 'Dark chocolate batter, extra chocolate chunks and just enough flour to hold it together. Warm it for ten seconds and find a quiet corner.', alt: 'A stack of fudgy chocolate brownies' },
+  { slug: 'pink-velvet-macarons', name: 'Pink Velvet Macarons', category: 'Special Treats', badge: 'New', tint: 'bg-lavender',
+    options: [{ label: 'Box of 6', price: 16 }, { label: 'Box of 12', price: 30 }],
+    short: 'Crisp little shells with a silky raspberry centre.',
+    long: 'Almond shells with delicate ruffled feet, sandwiched around raspberry buttercream. They come tucked into a box, ready to give away or not.', alt: 'Bright pink macarons with crumbs scattered around them' },
+  { slug: 'lavender-macaron-cake', name: 'Lavender Macaron Cake', category: 'Cakes', badge: 'New', tint: 'bg-lavender',
+    options: [{ label: '6 inch, serves 10', price: 64 }, { label: '8 inch, serves 18', price: 88 }],
+    short: 'A lilac showstopper dressed in a cascade of macarons.',
+    long: 'Tall vanilla layers in lilac buttercream with macarons, chocolate and sugar decorations tumbling down one side.', alt: 'Tall lilac cake decorated with macarons and chocolate' },
+  { slug: 'cherry-sprinkle-cupcake', name: 'Cherry Sprinkle Cupcake', category: 'Cupcakes', tint: 'bg-pistachio', options: box(4.25, 24, 46),
+    short: 'Pink vanilla frosting, rainbow sprinkles, one shiny cherry.',
+    long: 'The cupcake you drew as a child: golden sponge, pale pink frosting, a shower of sprinkles and a cherry right in the middle.', alt: 'Cupcake with pink frosting, sprinkles and a red cherry' },
+  { slug: 'chocolate-chip-cookie', name: 'Chocolate Chip Cookie', category: 'Cookies', badge: 'Customer Favourite', tint: 'bg-butter', options: box(3, 16, 30),
+    short: 'Golden edges, soft middle and very generous chips.',
+    long: 'Brown butter dough rested overnight, then baked until the edges are golden and the centre is still soft.', alt: 'Golden chocolate chip cookies on a cream background' },
+  { slug: 'butter-croissant', name: 'Butter Croissant', category: 'Pastries', tint: 'bg-peach', options: box(3.75, 21, 40),
+    short: 'Shatteringly crisp layers with a tender, buttery heart.',
+    long: 'Dough and butter folded again and again until there are too many layers to count. Expect crumbs. Embrace them.', alt: 'A golden croissant on a round cork board' },
+  { slug: 'strawberry-garden-cake', name: 'Strawberry Garden Cake', category: 'Cakes', tint: 'bg-baby',
+    options: [{ label: '6 inch, serves 8', price: 48 }, { label: '8 inch, serves 14', price: 66 }],
+    short: 'Sliced berries, vanilla cream and a rosy glazed top.',
+    long: 'Inspired by the French fraisier: light sponge, vanilla cream and a ring of sliced strawberries standing to attention.', alt: 'Round layer cake with a ring of sliced strawberries' },
+  { slug: 'sweetheart-cookies', name: 'Sweetheart Cookies', category: 'Cookies', tint: 'bg-baby',
+    options: [{ label: 'Bag of 4', price: 12 }, { label: 'Bag of 8', price: 22 }],
+    short: 'Iced butter cookies carrying tiny love notes.',
+    long: 'Heart-shaped butter cookies in smooth pink icing, each with a little message. Handy when you cannot find the words.', alt: 'Two pink heart-shaped cookies with stamped messages' },
+  { slug: 'cinnamon-swirl-bun', name: 'Cinnamon Swirl Bun', category: 'Pastries', tint: 'bg-butter', options: box(4.5, 25, 48),
+    short: 'A pillowy spiral of cinnamon sugar under vanilla icing.',
+    long: 'Soft enriched dough rolled around cinnamon sugar and covered in vanilla icing while it is still warm.', alt: 'An iced cinnamon bun on a wooden board' },
+  { slug: 'toasted-pecan-blondie', name: 'Toasted Pecan Blondie', category: 'Brownies & Bars', tint: 'bg-pistachio', options: box(4, 22, 42),
+    short: 'Chewy brown sugar bars, each with a toasted pecan.',
+    long: 'All the chew of a brownie, with caramelly brown sugar in place of cocoa and toasted pecans through the middle.', alt: 'Two pecan blondie squares on a white plate' },
+  { slug: 'confetti-party-cake', name: 'Confetti Party Cake', category: 'Cakes', tint: 'bg-lavender',
+    options: [{ label: '6 inch, serves 10', price: 52 }, { label: '8 inch, serves 18', price: 72 }],
+    short: 'Pastel buttercream stripes and a celebration in every slice.',
+    long: 'Pastel stripes of buttercream around a confetti sponge, with piped swirls and sprinkles. No birthday required.', alt: 'Cake striped in pastel buttercream with piped swirls on top' },
+  { slug: 'lemon-meringue-tart', name: 'Lemon Meringue Tart', category: 'Pastries', tint: 'bg-butter',
+    options: [{ label: '9 inch, serves 8', price: 34 }],
+    short: 'Sharp lemon curd beneath toasted meringue waves.',
+    long: 'A crisp butter crust filled with bright lemon curd, then covered in meringue and toasted until the peaks turn gold.', alt: 'Tart covered in swirls of toasted meringue, with one slice cut' },
+  { slug: 'sweetheart-cake-pops', name: 'Sweetheart Cake Pops', category: 'Special Treats', tint: 'bg-baby',
+    options: [{ label: 'Set of 4', price: 14 }, { label: 'Set of 12', price: 39 }],
+    short: 'Pink heart-shaped pops for tiny hands and big parties.',
+    long: 'Vanilla cake and buttercream shaped into hearts, dipped in pink coating and dusted with sugar.', alt: 'Pink heart-shaped cake pops' },
+  { slug: 'custom-celebration-cake', name: 'Custom Celebration Cake', category: 'Special Treats', tint: 'bg-peach', custom: true,
+    options: [{ label: 'Small, serves 10', price: 75 }, { label: 'Medium, serves 20', price: 110 }, { label: 'Large, serves 35', price: 160 }],
+    short: 'Your colours, your flavours, your wonderfully specific idea.',
+    long: 'Choose a size, then tell us about flavours, colours and the occasion in the notes when you make your request. Prices are starting points.', alt: 'Pink and lilac cake with white flowers on top' },
+]
+
+export const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]))
+export const featured = ['strawberry-dream-cupcake', 'vanilla-cloud-cake', 'chocolate-overload-brownie', 'pink-velvet-macarons'].map((s) => bySlug[s])

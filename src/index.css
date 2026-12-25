@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces/soft.css';
+@import '@fontsource-variable/nunito/index.css';
+@import '@fontsource-variable/caveat/index.css';
+
+@theme {
+  --color-strawberry: #f5a6b8;
+  --color-baby: #fce4ec;
+  --color-butter: #ffe8a3;
+  --color-vanilla: #fff8eb;
+  --color-icing: #fffdf8;
+  --color-peach: #ffd6c2;
+  --color-lavender: #e8ddf8;
+  --color-pistachio: #dceccf;
+  --color-choco: #604638;
+  --color-cocoa: #7d5a4a; /* the brief's warm cocoa, a touch deeper so small text stays readable */
+  --color-berry: #b03a62; /* strawberry, darkened for text */
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat Variable', cursive;
+
+  --shadow-soft: 0 2px 4px rgb(96 70 56 / 0.05), 0 14px 30px -12px rgb(96 70 56 / 0.2);
+  --shadow-lift: 0 4px 8px rgb(96 70 56 / 0.06), 0 26px 44px -16px rgb(96 70 56 / 0.3);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-vanilla font-sans text-choco text-[1.0625rem] leading-relaxed;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold leading-[1.08] tracking-[-0.015em];
+    font-variation-settings: 'SOFT' 100;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button, [role='button'], label, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-berry); outline-offset: 3px; }
+  ::selection { background: var(--color-strawberry); }
+}
+
+@utility wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+
+@layer components {
+  .btn {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-extrabold text-choco;
+    transition: transform 180ms ease-out, background-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(0.96); }
+  /* the lower edge makes it look like a piped, iced biscuit */
+  .btn-pink { background: var(--color-strawberry); box-shadow: 0 4px 0 #e58aa0; }
+  .btn-pink:hover { background: #f8b4c4; box-shadow: 0 6px 0 #e58aa0; }
+  .btn-cream { background: var(--color-icing); box-shadow: inset 0 0 0 2px var(--color-strawberry); }
+  .btn-cream:hover { background: var(--color-baby); }
+
+  .field {
+    @apply block w-full rounded-2xl border-2 border-[#c9a08f] bg-icing px-4 py-3 text-choco;
+  }
+  .field[aria-invalid='true'] { border-color: var(--color-berry); background: #fff3f6; }
+
+  /* oven-door arch: --rise is how far down the curve reaches, --foot rounds the base */
+  .arch { border-radius: 50% 50% var(--foot, 2rem) var(--foot, 2rem) / var(--rise, 45%) var(--rise, 45%) var(--foot, 2rem) var(--foot, 2rem); }
+
+  /* striped shop awning */
+  .awning {
+    height: 44px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='44'%3E%3Cpath d='M0 0h44v22a22 22 0 0 1-44 0z' fill='%23F5A6B8'/%3E%3Cpath d='M44 0h44v22a22 22 0 0 1-44 0z' fill='%23FFFDF8'/%3E%3C/svg%3E") center top / 88px 44px repeat-x;
+    filter: drop-shadow(0 5px 5px rgb(96 70 56 / 0.13));
+  }
+  /* piped edge along the top of a coloured section: set --edge to the section colour */
+  .piped { position: relative; background: var(--edge); }
+  .piped::before {
+    content: '';
+    position: absolute;
+    inset: -17px 0 auto;
+    height: 18px;
+    background: radial-gradient(circle at 18px 18px, var(--edge) 17.5px, transparent 18px) center / 36px 18px repeat-x;
+  }
+  .gingham {
+    background-image: linear-gradient(90deg, var(--check) 50%, transparent 50%), linear-gradient(var(--check) 50%, transparent 50%);
+    background-size: 44px 44px;
+  }
+  .ruled { background-image: repeating-linear-gradient(transparent 0 31px, #f3cdd6 31px 32px); line-height: 32px; }
+
+  .floaty { animation: floaty 6s ease-in-out infinite; }
+  .twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+
+  dialog.sheet { overscroll-behavior: contain; transition: opacity 260ms ease-out, transform 260ms ease-out, overlay 260ms allow-discrete, display 260ms allow-discrete; opacity: 0; }
+  dialog.sheet[open] { opacity: 1; transform: none; }
+  dialog.sheet::backdrop { background: rgb(96 70 56 / 0); transition: background-color 260ms, overlay 260ms allow-discrete, display 260ms allow-discrete; }
+  dialog.sheet[open]::backdrop { background: rgb(96 70 56 / 0.38); }
+  .sheet-pop { transform: translateY(28px) scale(0.97); }
+  .sheet-side { transform: translateX(100%); }
+  @starting-style {
+    dialog.sheet[open] { opacity: 0; }
+    dialog.sheet-pop[open] { transform: translateY(28px) scale(0.97); }
+    dialog.sheet-side[open] { transform: translateX(100%); }
+    dialog.sheet[open]::backdrop { background: rgb(96 70 56 / 0); }
+  }
+}
+
+@keyframes floaty { 50% { transform: translateY(-12px) rotate(5deg); } }
+@keyframes twinkle { 50% { transform: scale(0.7) rotate(18deg); opacity: 0.55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition-duration: 1ms !important; }
+}
