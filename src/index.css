@@ -41,7 +41,18 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  button, [role='button'], label, summary { cursor: pointer; }
+  /* croissant cursor; it gains a heart over anything clickable. The second line is for sharper screens. */
+  html {
+    cursor: url('./assets/croissant-40.png') 2 7, auto;
+    cursor: image-set(url('./assets/croissant-40.png') 1x, url('./assets/croissant-80.png') 2x) 2 7, auto;
+  }
+  a, button, [role='button'], label, summary {
+    cursor: url('./assets/croissant-heart-40.png') 2 7, pointer;
+    cursor: image-set(url('./assets/croissant-heart-40.png') 1x, url('./assets/croissant-heart-80.png') 2x) 2 7, pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+  input, textarea { cursor: text; }
+  input[type='radio'] { cursor: inherit; }
   :focus-visible { outline: 3px solid var(--color-berry); outline-offset: 3px; }
   ::selection { background: var(--color-strawberry); }
 }
