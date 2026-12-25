@@ -1,10 +1,11 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Bar, Bow, Cake, Cookie, Croissant, Cupcake, Heart, Macaron, Sparkle } from '../components/Art'
+import { Bar, Bow, Cake, Cookie, Croissant, Cupcake, Heart, Macaron, Sparkle, Strawberry } from '../components/Art'
 import Checkout from '../components/Checkout'
 import ProductCard from '../components/ProductCard'
 import { useSeo } from '../components/ui'
 import { categories, products } from '../data/products'
+import { photo } from '../data/site'
 
 const icons = [Heart, Cake, Cupcake, Cookie, Bar, Croissant, Macaron]
 
@@ -24,12 +25,19 @@ function Storefront() {
     <>
       <section className="gingham relative overflow-hidden bg-butter" style={{ '--check': 'rgb(250 211 112 / 0.42)' }}>
         <div className="awning" aria-hidden="true" />
-        <div className="wrap relative py-12 text-center sm:py-16">
-          <h1 className="mx-auto max-w-[17ch] text-[clamp(2.5rem,5.5vw,4.4rem)] font-bold">Pick Your Little Piece of Happiness ♡</h1>
-          <p className="mt-4 text-xl">Something sweet is waiting just for you!</p>
-          <Macaron className="floaty absolute bottom-8 left-[4%] hidden size-20 md:block" />
-          <Cupcake className="floaty absolute right-[4%] top-10 hidden size-24 [animation-delay:-2s] md:block" />
-          <Sparkle className="twinkle absolute bottom-10 right-[15%] hidden size-9 md:block" fill="#FFFDF8" />
+        <div className="wrap grid items-end gap-8 pt-10 md:grid-cols-[1.25fr_1fr] md:gap-12">
+          <div className="relative self-center text-center md:pb-14 md:text-left">
+            <h1 className="mx-auto max-w-[13ch] text-[clamp(2.5rem,5.4vw,4.4rem)] font-bold md:mx-0">Pick Your Little Piece of Happiness ♡</h1>
+            <p className="mt-4 text-xl">Something sweet is waiting just for you!</p>
+            <span className="mt-8 hidden gap-5 md:flex"><Cupcake className="floaty size-20" /><Macaron className="floaty size-16 self-end [animation-delay:-2s]" /></span>
+          </div>
+          <div className="relative mx-auto w-[min(78%,21rem)]">
+            <div className="arch bg-icing p-3 pb-0 shadow-lift [--foot:0px] [--rise:31%]">
+              <img src={photo('hero-shop')} width="500" height="795" fetchPriority="high" alt="A baker in a pink apron piping buttercream onto a strawberry drip cake" className="arch w-full object-cover [--foot:0px] [--rise:31%]" />
+            </div>
+            <Strawberry className="floaty absolute -left-7 top-[24%] size-16" />
+            <Sparkle className="twinkle absolute -right-4 top-[12%] size-10" fill="#FFFDF8" />
+          </div>
         </div>
       </section>
       <section className="piped pt-10" style={{ '--edge': 'var(--color-vanilla)' }}>

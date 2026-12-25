@@ -2,6 +2,8 @@
 
 Placeholder photos from Unsplash (free license: https://unsplash.com/license). They are not the bakery's own products; replace them with real photos before launch.
 
+The three page heroes (hero-home, hero-shop, hero-about) were supplied by the site owner and are not from Unsplash.
+
 - strawberry-dream-cupcake: https://unsplash.com/photos/selective-focus-photography-of-cupcakes-with-icings-0hnqS3Stj0w
 - cherry-sprinkle-cupcake: https://unsplash.com/photos/cupcake-with-white-icing-on-top-Syv73NRZk7E
 - vanilla-cloud-cake: https://unsplash.com/photos/a-white-cake-with-two-cherries-on-top-of-it-M9xYLiRnH_k
@@ -18,7 +20,7 @@ Placeholder photos from Unsplash (free license: https://unsplash.com/license). T
 - lemon-meringue-tart: https://unsplash.com/photos/round-sliced-pie-with-cream-aX_ljOOyWJY
 - sweetheart-cake-pops: https://unsplash.com/photos/a-group-of-pink-and-white-cupcakes-with-frosting-xx51-Pug2XU
 - custom-celebration-cake: https://unsplash.com/photos/a-cake-with-flowers-on-top-lqM8r5cg5k4
-- hero-cupcakes, og.jpg: https://unsplash.com/photos/baked-cupcake-S2jw81lfrG0
+- og.jpg: https://unsplash.com/photos/baked-cupcake-S2jw81lfrG0
 - hero-macarons: https://unsplash.com/photos/white-and-pink-cupcakes-on-white-ceramic-plate-UxnSB5nTZDs
 - piping-cupcakes: https://unsplash.com/photos/a-person-is-decorating-cupcakes-in-a-box-VERv2cB4jZk
 - frosting-table: https://unsplash.com/photos/pink-and-white-cupcakes-on-brown-wooden-tray-IVcI_J7ETLg

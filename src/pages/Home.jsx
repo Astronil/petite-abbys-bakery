@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Arrow, Bow, Cherry, Croissant, Cupcake, Flower, Heart, Instagram, Macaron, Seal, Sparkle, Strawberry, Whisk } from '../components/Art'
+import { Arrow, Bow, Cherry, Croissant, Cupcake, Flower, Heart, Instagram, Seal, Sparkle, Strawberry, Whisk } from '../components/Art'
 import ProductCard from '../components/ProductCard'
 import { Reveal, useSeo } from '../components/ui'
 import { featured } from '../data/products'
@@ -39,23 +39,22 @@ export default function Home() {
             </div>
             <Sparkle className="twinkle absolute -top-7 right-[12%] size-9" />
             <div className="mt-10 hidden items-end gap-2 lg:flex">
-              <p className="-rotate-3 font-hand text-3xl leading-none text-berry">psst, the pink ones<br />go first!</p>
+              <p className="-rotate-3 font-hand text-3xl leading-none text-berry">come on in, it<br />smells amazing!</p>
               <Arrow className="size-16 -translate-y-1 -rotate-[70deg]" />
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[34rem]">
-            <Flower fill="#FFE8A3" className="absolute -left-[19%] -top-[27%] size-[150%] max-w-none opacity-75" stroke="none" />
-            <motion.div initial={{ scale: 0.94, rotate: -2 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 90, damping: 14 }} className="relative ml-auto w-[88%] arch [--foot:3rem] bg-icing p-3 shadow-lift">
-              <img src={photo('hero-cupcakes')} width="1100" height="1280" fetchPriority="high" alt="Pink frosted cupcakes topped with strawberries and white chocolate" className="aspect-[11/12] w-full arch [--foot:2.4rem] object-cover" />
+          <div className="relative mx-auto w-full max-w-[33rem]">
+            <Flower fill="#FFE8A3" className="absolute -left-[17%] -top-[14%] size-[150%] h-[122%] max-w-none opacity-75" stroke="none" />
+            <motion.div initial={{ scale: 0.94, rotate: -2 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 90, damping: 14 }} className="arch relative ml-auto w-[80%] bg-icing p-3 shadow-lift [--foot:3rem] [--rise:35%]">
+              <img src={photo('hero-home')} width="502" height="717" fetchPriority="high" alt="A smiling baker in a white and pink jacket, standing in front of the Petite Abby's Grand Bakery sign" className="arch w-full object-cover [--foot:2.4rem] [--rise:35%]" />
             </motion.div>
-            <img src={photo('hero-macarons')} width="560" height="560" alt="Pink macarons in a pale blue dish" className="absolute -bottom-9 left-0 size-[38%] -rotate-6 rounded-full border-8 border-icing object-cover shadow-lift" />
-            <motion.div initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 10 }} transition={{ delay: 0.35, type: 'spring', stiffness: 200, damping: 13 }} className="absolute -right-2 -bottom-10 sm:-right-5">
-              <Seal className="size-32 sm:size-36"><span className="font-hand text-[1.45rem] font-bold leading-[0.95] sm:text-[1.7rem]">Baked<br />Fresh<br />Daily ♡</span></Seal>
+            <img src={photo('hero-macarons')} width="560" height="560" alt="Pink macarons in a pale blue dish" className="absolute -bottom-9 left-0 size-[34%] h-auto -rotate-6 rounded-full border-8 border-icing object-cover shadow-lift" />
+            <motion.div initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: -10 }} transition={{ delay: 0.35, type: 'spring', stiffness: 200, damping: 13 }} className="absolute -left-3 top-[36%] sm:-left-4">
+              <Seal className="size-26 sm:size-36"><span className="font-hand text-[1.2rem] font-bold leading-[0.95] sm:text-[1.7rem]">Baked<br />Fresh<br />Daily ♡</span></Seal>
             </motion.div>
-            <Strawberry className="floaty absolute left-[2%] top-[13%] size-16 sm:size-20" />
-            <Heart className="twinkle absolute right-[3%] top-[2%] size-10" />
-            <Macaron className="floaty absolute -left-1 top-[42%] size-12 [animation-delay:-3s]" />
-            <Sparkle className="twinkle absolute -right-2 top-[38%] size-8 [animation-delay:-1s]" fill="#E8DDF8" />
+            <Strawberry className="floaty absolute left-[3%] top-[9%] size-14 sm:size-20" />
+            <Heart className="twinkle absolute right-[1%] top-[3%] size-10" />
+            <Sparkle className="twinkle absolute -right-3 top-[52%] size-8 [animation-delay:-1s]" fill="#E8DDF8" />
           </div>
         </div>
       </section>

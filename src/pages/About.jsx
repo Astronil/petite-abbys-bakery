@@ -30,9 +30,10 @@ export default function About() {
             <h1 className="max-w-[12ch] text-[clamp(2.6rem,6vw,4.8rem)] font-bold">A Little Story Baked With Love ♡</h1>
             <p className="mt-6 max-w-[40ch] text-xl">Every great story deserves a little sugar, a little butter, and a whole lot of love.</p>
           </div>
-          <div className="relative mx-auto w-full max-w-md">
-            <img src={photo('lavender-table')} width="1000" height="1200" alt="Lilac cake with sugar flowers on a table of cupcakes" className="aspect-square w-full rounded-[46%_54%_52%_48%/55%_48%_52%_45%] border-8 border-icing object-cover shadow-lift" />
-            <Strawberry className="floaty absolute -left-3 bottom-4 size-20" /><Sparkle className="twinkle absolute right-2 top-0 size-12" />
+          <div className="relative mx-auto w-[min(88%,24.5rem)] rotate-2">
+            <span className="absolute -top-4 left-1/2 z-10 h-9 w-32 -translate-x-1/2 -rotate-3 bg-butter opacity-95" aria-hidden="true" />
+            <img src={photo('hero-about')} width="498" height="664" fetchPriority="high" alt="A baker resting their chin on one hand at a marble counter, with shelves of cupcakes behind" className="w-full rounded-[2rem] border-[12px] border-icing object-cover shadow-lift" />
+            <Strawberry className="floaty absolute -left-8 bottom-8 size-20" /><Flower className="absolute -right-10 -bottom-10 size-20" /><Sparkle className="twinkle absolute -right-6 top-8 size-11" />
           </div>
         </div>
       </section>
